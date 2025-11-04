@@ -35,7 +35,7 @@ impl<'repo> Blame<'repo> {
     ///
     /// Lines that differ between the buffer and the committed version are
     /// marked as having a zero OID for their final_commit_id.
-    pub fn blame_buffer(&self, buffer: &[u8]) -> Result<Blame<'_>, Error> {
+    pub fn blame_buffer(&self, buffer: &[u8]) -> Result<Blame<'repo>, Error> {
         let mut raw = ptr::null_mut();
 
         unsafe {
